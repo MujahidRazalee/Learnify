@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "723130349478",
+    "project_id": "learnify-d5e8b",
+    "storage_bucket": "learnify-d5e8b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:723130349478:android:acba63f933811699e44167",
+        "android_client_info": {
+          "package_name": "com.example.untitled"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCs_Sp73KK-SPaYt1IG8Qpxd0F7Pl9sUMs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

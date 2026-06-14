@@ -1,0 +1,11 @@
+replace_text(absolutePath="C:/Users/User/StudioProjects/untitled/lib/MishaPart/login_page.dart", oldText="""        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => DashboardPage(user: currentUser),
+          ),
+        );""", newText="""        Navigator.pushReplacement(
+          context,
+          MaterialPageRoute(
+            builder: (context) => MainNavigation(user: currentUser),
+          ),
+        );""")
