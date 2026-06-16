@@ -4,7 +4,9 @@ import 'notification_page.dart';
 import 'settings_page.dart';
 import 'account_details_page.dart';
 import 'help_support_page.dart';
+import 'login_page.dart';
 import '../BalqisP/chat_forum_page.dart';
+import '../ZamirPart/progress_tracking.dart';
 
 class UserProfilePage extends StatefulWidget {
   final User user;
@@ -73,7 +75,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                               margin: const EdgeInsets.only(bottom: 12),
                               padding: const EdgeInsets.all(16),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceVariant.withOpacity(0.3),
+                                color: theme.colorScheme.surfaceVariant.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(16),
                               ),
                               child: Row(
@@ -81,7 +83,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                                   Container(
                                     padding: const EdgeInsets.all(10),
                                     decoration: BoxDecoration(
-                                      color: theme.colorScheme.primary.withOpacity(0.1),
+                                      color: theme.colorScheme.primary.withValues(alpha: 0.1),
                                       shape: BoxShape.circle,
                                     ),
                                     child: Icon(Icons.receipt_long,
@@ -124,6 +126,38 @@ class _UserProfilePageState extends State<UserProfilePage> {
             ),
           );
         },
+      ),
+    );
+  }
+
+  // Confirmation dialog for logging out
+  void _showLogoutConfirmation() {
+    final theme = Theme.of(context);
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: theme.colorScheme.surface,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Text('Log Out', style: TextStyle(fontWeight: FontWeight.bold)),
+        content: const Text('Are you sure you want to log out from your account?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text('Cancel', style: TextStyle(color: theme.hintColor)),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context); // Close dialog
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(builder: (context) => const LoginPage()),
+                (route) => false,
+              );
+            },
+            child: const Text('Yes, Log Out', 
+              style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+          ),
+        ],
       ),
     );
   }
@@ -243,6 +277,12 @@ class _UserProfilePageState extends State<UserProfilePage> {
           }),
           _buildMenuItem(theme,
               Icons.payment_rounded, 'Payments & Invoices', _showPaymentHistory),
+          _buildMenuItem(theme, Icons.analytics_outlined, 'Progress Tracking', () {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const ProgressTrackingPage()));
+          }),
           _buildMenuItem(theme, Icons.forum_outlined, 'Discussion Forum', () {
             Navigator.push(
                 context,
@@ -262,8 +302,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
                     builder: (context) => const HelpSupportPage()));
           }),
           const SizedBox(height: 20),
-          _buildMenuItem(theme, Icons.logout_rounded, 'Log Out',
-              () => Navigator.of(context).popUntil((route) => route.isFirst),
+          _buildMenuItem(theme, Icons.logout_rounded, 'Log Out', _showLogoutConfirmation,
               isLogout: true),
         ],
       ),
@@ -278,7 +317,7 @@ class _UserProfilePageState extends State<UserProfilePage> {
       color: theme.colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15),
-        side: BorderSide(color: theme.dividerColor.withOpacity(0.05)),
+        side: BorderSide(color: theme.dividerColor.withValues(alpha: 0.05)),
       ),
       child: ListTile(
         leading:
