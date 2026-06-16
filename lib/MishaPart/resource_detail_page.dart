@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 import 'document_view_page.dart';
 import 'video_player_page.dart';
 import 'library_page.dart';

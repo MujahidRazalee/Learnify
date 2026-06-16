@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'tutor_model.dart';
+import '../MishaPart/tutor_model.dart';
 import 'notification_page.dart';
 import '../ZamirPart/payment.dart';
 

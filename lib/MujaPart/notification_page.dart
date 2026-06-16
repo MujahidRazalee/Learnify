@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'tutor_model.dart';
+import '../MishaPart/tutor_model.dart';
 import 'package:intl/intl.dart';
 
 class NotificationPage extends StatelessWidget {

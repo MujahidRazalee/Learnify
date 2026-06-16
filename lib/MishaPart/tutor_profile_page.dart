@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'tutor_model.dart';
-import 'booking_page.dart';
+import '../MujaPart/booking_page.dart';
 import 'interaction_widgets.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 
 class TutorProfilePage extends StatelessWidget {
   final Tutor tutor;

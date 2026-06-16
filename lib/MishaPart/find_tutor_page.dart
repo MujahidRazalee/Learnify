@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'tutor_model.dart';
 import 'tutor_profile_page.dart';
-import 'booking_page.dart';
+import '../MujaPart/booking_page.dart';
 import 'interaction_widgets.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 
 class FindTutorPage extends StatefulWidget {
   final User user;

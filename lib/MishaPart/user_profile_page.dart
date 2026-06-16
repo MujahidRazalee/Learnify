@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'tutor_model.dart';
-import 'notification_page.dart';
-import 'settings_page.dart';
+import '../MujaPart/notification_page.dart';
+import '../MujaPart/settings_page.dart';
 import 'account_details_page.dart';
 import 'help_support_page.dart';
 import 'login_page.dart';

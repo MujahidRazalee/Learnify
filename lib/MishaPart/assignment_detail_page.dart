@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 import 'tutor_model.dart';
 
 class AssignmentDetailPage extends StatefulWidget {

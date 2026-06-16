@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'main.dart';
+import '../MishaPart/main.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key});

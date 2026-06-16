@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'tutor_model.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 import 'tutor_profile_page.dart';
 import 'resource_detail_page.dart';
 import 'video_player_page.dart';

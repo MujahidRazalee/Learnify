@@ -5,7 +5,7 @@ import 'user_profile_page.dart';
 import 'resource_detail_page.dart';
 import 'assignment_detail_page.dart';
 import 'video_player_page.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 import '../BalqisP/chat_forum_page.dart';
 
 class DashboardPage extends StatefulWidget {

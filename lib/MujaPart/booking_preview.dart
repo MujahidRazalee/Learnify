@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
-import 'tutor_model.dart';
-import 'notification_page.dart';
+import '../MishaPart/tutor_model.dart';
 
-class BookingPage extends StatefulWidget {
+class BookingPreview extends StatefulWidget {
   final Tutor tutor;
   final User user;
 
-  const BookingPage({super.key, required this.tutor, required this.user});
+  const BookingPreview({super.key, required this.tutor, required this.user});
 
   @override
-  State<BookingPage> createState() => _BookingPageState();
+  State<BookingPreview> createState() => _BookingPreviewState();
 }
 
-class _BookingPageState extends State<BookingPage> {
-  int _selectedDateIndex = 1; // Tue 22
+class _BookingPreviewState extends State<BookingPreview> {
+  int _selectedDateIndex = 1; // Tuesday 22
   String _selectedTime = '11:00 AM';
   String _selectedSessionType = 'Online';
 
@@ -30,34 +29,23 @@ class _BookingPageState extends State<BookingPage> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9FC),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0.5,
+        backgroundColor: colorScheme.surface,
+        foregroundColor: colorScheme.onSurface,
+        elevation: 0,
         title: const Text(
           'Booking Session',
           style: TextStyle(
-            color: Colors.black,
             fontWeight: FontWeight.bold,
             fontSize: 18,
           ),
         ),
         centerTitle: true,
-        automaticallyImplyLeading: false,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const NotificationPage(),
-                ),
-              );
-            },
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -66,9 +54,9 @@ class _BookingPageState extends State<BookingPage> {
             // Tutor Info Section
             Container(
               padding: const EdgeInsets.all(20),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                color: colorScheme.surface,
+                borderRadius: const BorderRadius.only(
                   bottomLeft: Radius.circular(20),
                   bottomRight: Radius.circular(20),
                 ),
@@ -79,12 +67,12 @@ class _BookingPageState extends State<BookingPage> {
                     width: 60,
                     height: 60,
                     decoration: BoxDecoration(
-                      color: Colors.blue.shade50,
+                      color: colorScheme.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.person,
-                      color: Colors.blue,
+                      color: colorScheme.primary,
                       size: 40,
                     ),
                   ),
@@ -95,30 +83,32 @@ class _BookingPageState extends State<BookingPage> {
                       children: [
                         Text(
                           widget.tutor.name,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Colors.black87,
+                            color: colorScheme.onSurface,
                           ),
                         ),
                         Text(
-                          widget.tutor.subject == 'Mathematics'
-                              ? 'Physics & Additional Mathematics'
-                              : widget.tutor.subject,
-                          style: const TextStyle(
-                            color: Colors.grey,
+                          '${widget.tutor.subject} Specialist',
+                          style: TextStyle(
+                            color: theme.hintColor,
                             fontSize: 14,
                           ),
                         ),
                         const SizedBox(height: 4),
-                        const Row(
+                        Row(
                           children: [
-                            Icon(Icons.star, color: Colors.amber, size: 16),
-                            SizedBox(width: 4),
+                            const Icon(
+                              Icons.star,
+                              color: Colors.amber,
+                              size: 16,
+                            ),
+                            const SizedBox(width: 4),
                             Text(
-                              '4.9 (2.4k reviews)',
+                              '${widget.tutor.rating} (2.4k reviews)',
                               style: TextStyle(
-                                color: Colors.grey,
+                                color: theme.hintColor,
                                 fontSize: 12,
                               ),
                             ),
@@ -134,14 +124,14 @@ class _BookingPageState extends State<BookingPage> {
             const SizedBox(height: 24),
 
             // Select Date Section
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 'Select Date',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: colorScheme.onSurface,
                 ),
               ),
             ),
@@ -160,7 +150,7 @@ class _BookingPageState extends State<BookingPage> {
                       width: 75,
                       margin: const EdgeInsets.symmetric(horizontal: 8),
                       decoration: BoxDecoration(
-                        color: isSelected ? Colors.blue.shade600 : Colors.white,
+                        color: isSelected ? colorScheme.primary : colorScheme.surface,
                         borderRadius: BorderRadius.circular(16),
                         boxShadow: [
                           BoxShadow(
@@ -169,6 +159,7 @@ class _BookingPageState extends State<BookingPage> {
                             offset: const Offset(0, 4),
                           ),
                         ],
+                        border: isSelected ? null : Border.all(color: theme.dividerColor.withOpacity(0.1)),
                       ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -176,7 +167,7 @@ class _BookingPageState extends State<BookingPage> {
                           Text(
                             _dates[index]['day']!,
                             style: TextStyle(
-                              color: isSelected ? Colors.white70 : Colors.grey,
+                              color: isSelected ? colorScheme.onPrimary.withOpacity(0.8) : theme.hintColor,
                               fontSize: 12,
                             ),
                           ),
@@ -184,7 +175,7 @@ class _BookingPageState extends State<BookingPage> {
                           Text(
                             _dates[index]['date']!,
                             style: TextStyle(
-                              color: isSelected ? Colors.white : Colors.black,
+                              color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
                               fontSize: 20,
                               fontWeight: FontWeight.bold,
                             ),
@@ -200,14 +191,14 @@ class _BookingPageState extends State<BookingPage> {
             const SizedBox(height: 32),
 
             // Time Slot Section
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 'Time Slot',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: colorScheme.onSurface,
                 ),
               ),
             ),
@@ -227,7 +218,7 @@ class _BookingPageState extends State<BookingPage> {
                         vertical: 12,
                       ),
                       decoration: BoxDecoration(
-                        color: isSelected ? Colors.blue.shade600 : Colors.white,
+                        color: isSelected ? colorScheme.primary : colorScheme.surface,
                         borderRadius: BorderRadius.circular(12),
                         boxShadow: [
                           BoxShadow(
@@ -235,11 +226,12 @@ class _BookingPageState extends State<BookingPage> {
                             blurRadius: 5,
                           ),
                         ],
+                        border: isSelected ? null : Border.all(color: theme.dividerColor.withOpacity(0.1)),
                       ),
                       child: Text(
                         time,
                         style: TextStyle(
-                          color: isSelected ? Colors.white : Colors.black54,
+                          color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface.withOpacity(0.7),
                           fontWeight: isSelected
                               ? FontWeight.bold
                               : FontWeight.normal,
@@ -254,14 +246,14 @@ class _BookingPageState extends State<BookingPage> {
             const SizedBox(height: 32),
 
             // Session Type Section
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Text(
                 'Session Type',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.black87,
+                  color: colorScheme.onSurface,
                 ),
               ),
             ),
@@ -272,6 +264,7 @@ class _BookingPageState extends State<BookingPage> {
                 children: [
                   Expanded(
                     child: _buildSessionTypeCard(
+                      context,
                       'Online Session',
                       Icons.videocam_outlined,
                       _selectedSessionType == 'Online',
@@ -281,6 +274,7 @@ class _BookingPageState extends State<BookingPage> {
                   const SizedBox(width: 16),
                   Expanded(
                     child: _buildSessionTypeCard(
+                      context,
                       'Live Session',
                       Icons.groups_outlined,
                       _selectedSessionType == 'Live',
@@ -305,10 +299,16 @@ class _BookingPageState extends State<BookingPage> {
                       const SnackBar(content: Text('Booking Confirmed!')),
                     );
                   },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: colorScheme.primary,
+                    foregroundColor: colorScheme.onPrimary,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
                   child: const Text(
                     'Confirm Booking',
                     style: TextStyle(
-                      color: Colors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -324,17 +324,21 @@ class _BookingPageState extends State<BookingPage> {
   }
 
   Widget _buildSessionTypeCard(
+    BuildContext context,
     String title,
     IconData icon,
     bool isSelected,
     VoidCallback onTap,
   ) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.blue.shade600 : Colors.white,
+          color: isSelected ? colorScheme.primary : colorScheme.surface,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
@@ -343,19 +347,20 @@ class _BookingPageState extends State<BookingPage> {
               offset: const Offset(0, 4),
             ),
           ],
+          border: isSelected ? null : Border.all(color: theme.dividerColor.withOpacity(0.1)),
         ),
         child: Column(
           children: [
             Icon(
               icon,
-              color: isSelected ? Colors.white : Colors.blue.shade600,
+              color: isSelected ? colorScheme.onPrimary : colorScheme.primary,
               size: 32,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             Text(
               title,
               style: TextStyle(
-                color: isSelected ? Colors.white : Colors.black87,
+                color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
                 fontWeight: FontWeight.bold,
                 fontSize: 14,
               ),

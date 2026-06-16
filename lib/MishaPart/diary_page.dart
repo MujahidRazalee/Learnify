@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'tutor_model.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 
 class DiaryPage extends StatelessWidget {
   final User user;

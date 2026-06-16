@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'tutor_model.dart';
 import 'find_tutor_page.dart';
-import 'notification_page.dart';
+import '../MujaPart/notification_page.dart';
 
 class SearchPage extends StatefulWidget {
   final User user;
